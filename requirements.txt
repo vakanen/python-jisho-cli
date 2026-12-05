@@ -2,7 +2,7 @@
 #    uv export --format requirements.txt --no-hashes
 appdirs==1.4.4
     # via jisho-cli
-certifi==2026.11.20
+certifi>=2026.11.20
     # via requests
 charset-normalizer==3.5.3
     # via requests
