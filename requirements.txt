@@ -18,7 +18,7 @@ pykakasi==2.3.0
     # via jisho-cli
 pyyaml==6.0.3
     # via jisho-cli
-requests==2.34.0
+requests==2.34.2
     # via jisho-cli
 termcolor==3.3.0
     # via jisho-cli
