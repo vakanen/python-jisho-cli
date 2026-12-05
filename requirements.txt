@@ -2,21 +2,23 @@
 #    uv export --format requirements.txt --no-hashes
 appdirs==1.4.4
     # via jisho-cli
-certifi>=2026.10.18
+certifi==2026.11.20
     # via requests
-charset-normalizer==3.4.7
+charset-normalizer==3.5.3
     # via requests
 colorama==0.4.6
     # via jisho-cli
-deprecated==1.3.1
+deprecated==1.3.1 ; python_full_version < '3.12'
     # via pykakasi
-idna==3.15
+deprecated==3.0.1 ; python_full_version >= '3.12'
+    # via pykakasi
+idna==3.21
     # via requests
 jaconv==0.5.0
     # via pykakasi
 pykakasi==2.3.0
     # via jisho-cli
-pyyaml==6.0.3
+pyyaml==6.0.4
     # via jisho-cli
 requests==2.34.2
     # via jisho-cli
@@ -24,5 +26,5 @@ termcolor==3.3.0
     # via jisho-cli
 urllib3==2.8.0
     # via requests
-wrapt==2.1.2
+wrapt==2.5.2
     # via deprecated
