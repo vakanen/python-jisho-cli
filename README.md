@@ -59,5 +59,18 @@ rm -rf "./python-jisho-cli/"
 ### Config file location
 #### Linux
 `~/.config/jisho_cli/config.yml`
+
+#### macOS
+`~/Library/Application Support/jisho_cli/config.yml`
+
+To install the example configuration from the repository root on macOS, run
+
+```bash
+mkdir -p "$HOME/Library/Application Support/jisho_cli"
+cp -n config.yml "$HOME/Library/Application Support/jisho_cli/"
+```
+
+The `-n` flag keeps an existing configuration intact.
+
 #### Windows
 `%LOCALAPPDATA%\jisho_cli\jisho_cli\config.yml`
