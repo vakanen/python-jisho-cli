@@ -14,6 +14,7 @@ https://jisho.org/about
 
 import argparse
 import os
+import sys
 
 import appdirs
 import requests
@@ -71,6 +72,22 @@ init()
 def print_warning(msg):
     """Print helper for colored output."""
     cprint(msg, CFG["warning_text_color"])
+
+
+def print_link(link):
+    """Show a sense's web link, with OSC 8 hyperlinks on interactive terminals."""
+    url = link.get("url") or ""
+    label = link.get("text") or ""
+    if not url.startswith(("https://", "http://")):
+        return
+    # Do not allow control characters from the API into terminal sequences.
+    if not url.isprintable() or not label.isprintable():
+        return
+    if sys.stdout.isatty() and os.getenv("TERM") != "dumb":
+        target = requests.utils.requote_uri(url)
+        url = f"\033]8;;{target}\033\\{url}\033]8;;\033\\"
+    prefix = f"{label}: " if label else ""
+    print(f"\t\t{prefix}{url}")
 
 
 if not CFG["ignore_script_name_mismatch"]:
@@ -321,6 +338,8 @@ def main():
                     print(f"\t({pos}):")
                     for j, english in enumerate(sense["english_definitions"], start=1):
                         print(f"\t\t{j}: {english}")
+                    for link in sense.get("links") or []:
+                        print_link(link)
 
     for json_datum in json_data:
         num_results = len(json_datum["data"])
